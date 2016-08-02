@@ -12,7 +12,7 @@ The transformation is performed via a ruleSet file that specifies the mappings i
 ## Dependencies
 * The library uses maven as its build management
 * The library primarily depends on 
-** Spring-Context for Spring based wiring and 
-** Gson for json String to Java pojo transformations
+    * Spring-Context for Spring based wiring and 
+    * Gson for json String to Java pojo transformations
 
 The actual versions can be found in the pom file
