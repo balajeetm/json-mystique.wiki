@@ -55,5 +55,10 @@ JsonElement transform = jsonGenie.transform(inputJsonString, "myruleset");`
 Where **inputJsonString** refers to the input json in java string format and
 **myruleset** refers to the ruleset file by name **"myruleset.mys"** in the classpath
 
+> Observe, you do not need to provide the extension **".mys"** when referring to the ruleset file. Just the name would suffice.
 
-> Observer, you do not need to provide the extension **".mys"** when referring to the ruleset file. Just the name would suffice.
+You can also provide the inputJson as a Gson JsonElement instead of Java String.
+There are overloaded methods to handle the same.
+
+Alternatively, you can invoke the **transformToString** method to get the transformed json as a java string as below
+`String transform = jsonGenie.transformToString(string, "myruleset");`
