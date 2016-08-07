@@ -77,19 +77,65 @@ Cool, now that the stage is set. Let's begin
 The input json defines my wardrobe which has a shirt, pant and a towel. I want to put them into my backpack defined by the output json
 
 **inputJson**
+```json
 {
-	"wardrobe": {
-		"shirt": {
-			"color": "red",
-			"size": "40"
-		},
-		"pant": {
-			"color": "blue",
-			"size": "39"
-		},
-		"towel": {
-			"color": "white",
-			"size": "15"
-		}
-	}
+  "wardrobe": {
+    "shirt": {
+      "color": "red",
+      "size": "40"
+    },
+    "pant": {
+      "color": "blue",
+      "size": "39"
+    },
+    "towel": {
+      "color": "white",
+      "size": "15"
+    }
+  }
 }
+```
+
+**outputJson**
+```json
+{
+  "backpack": {
+    "shirt": {
+      "color": "red",
+      "size": "40"
+    },
+    "trouser": {
+      "color": "blue",
+      "length": "39"
+    },
+    "handtowel": {
+      "color": "white"
+    }
+  }
+}
+```
+
+> Observe that the items are moved into backpack and pant is renamed to trouser, with its size renamed to length and towel to handtowel
+
+The ruleset file for the above is
+**Ruleset**
+```json
+[{
+	"from": ["wardrobe", "shirt", "color"],
+	"to": ["backpack", "shirt", "color"]
+}, {
+	"from": ["wardrobe", "shirt", "size"],
+	"to": ["backpack", "shirt", "size"]
+}, {
+	"from": ["wardrobe", "pant", "color"],
+	"to": ["backpack", "trouser", "color"]
+}, {
+	"from": ["wardrobe", "pant", "size"],
+	"to": ["backpack", "trouser", "length"]
+}, {
+	"from": ["wardrobe", "towel", "color"],
+	"to": ["backpack", "handtowel", "color"]
+}]
+```
+
+So we see the ruleset is a simple array of transformations, specifying where to pick the field **"from"** and where to paste the corresponding field **"to"**
