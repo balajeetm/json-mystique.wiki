@@ -6,7 +6,7 @@ The transformation is performed via a ruleSet file that specifies the mappings i
 
 ## Features and Primary Use Cases
 * The library is useful for transforming from one json to another when the input and output jsons are non identical
-* Multiple fields from the input can be operated on to map to a single file in the output
+* Multiple fields from the input can be operated on to map to a single field in the output
 * Custom convertors can be easily plugged to handle custom domain logic
 
 ## Dependencies
@@ -16,3 +16,4 @@ The transformation is performed via a ruleSet file that specifies the mappings i
     * Gson for json String to Java pojo transformations
 
 The actual versions can be found in the pom file
+
