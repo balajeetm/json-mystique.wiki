@@ -63,3 +63,8 @@ There are overloaded methods to handle the same.
 Alternatively, you can invoke the **transformToString** method to get the transformed json as a java string as below
 
 `String transform = jsonGenie.transformToString(string, "myruleset");`
+
+## The Rule Set File
+The rule set file is a json that specifies a list of transformations for the various fields of the input json.
+Let's take up an example and build the rule set file incrementally.
+
