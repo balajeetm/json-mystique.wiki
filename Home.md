@@ -68,3 +68,8 @@ Alternatively, you can invoke the **transformToString** method to get the transf
 The rule set file is a json that specifies a list of transformations for the various fields of the input json.
 Let's take up an example and build the rule set file incrementally.
 
+### Time for a road trip 
+So, we are getting ready for a road trip and we are trying to gather items for the road trip.
+The input json denotes the items that exists in the house at various places and the output json specifies where these items need to be for the road trip.
+
+Cool, now that the stage is set. Let's begin
