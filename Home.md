@@ -74,6 +74,7 @@ The input json denotes the items that exists in the house at various places and 
 
 Cool, now that the stage is set. Let's begin
 
+### Simple copy of fields
 The input json defines my wardrobe which has a shirt, pant and a towel. I want to put them into my backpack defined by the output json
 
 **inputJson**
@@ -138,4 +139,27 @@ The ruleset file for the above is
 }]
 ```
 
-So we see the ruleset is a simple array of transformations, specifying where to pick the field **"from"** and where to paste the corresponding field **"to"**
+So we see the ruleset is a simple array of transformations, specifying where to pick the field **"from"** and where to paste the corresponding field **"to"**. In this case, we have done nothing but a mere copy of fields, so, no other metadata is needed
+
+Observe here, that unlike the fields of pant and towel, the fields of shirt are copied as is, so instead of copying every field from shirt, we can copy the entire shirt json itself.
+
+After all, **json mystique, let's you transform/copy any json field, be it primitive (string, number, boolean) or complex (array/object)**
+
+So, let's transform the ruleset as below
+```json
+[{
+	"from": ["wardrobe", "shirt"],
+	"to": ["backpack", "shirt"]
+}, {
+	"from": ["wardrobe", "pant", "color"],
+	"to": ["backpack", "trouser", "color"]
+}, {
+	"from": ["wardrobe", "pant", "size"],
+	"to": ["backpack", "trouser", "length"]
+}, {
+	"from": ["wardrobe", "towel", "color"],
+	"to": ["backpack", "handtowel", "color"]
+}] 
+```
+
+> The same can be found as **test1** in the BDD (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
