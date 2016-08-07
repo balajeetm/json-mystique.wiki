@@ -245,3 +245,11 @@ Similarly, in the **"to"**, the array index notation is used to place the transf
 JsonGenie, automatically inserts null items into the array until the indexed item.
 
 > The same can be found as **test2** in the JsonGenie [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonGenieBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
+
+## The Turns
+
+So far, we saw simple examples where the values from input json were always copied to the output.
+Though this is the primary usecase, there are cases wherein we want to transform the input differently.
+This transformation of one or more input fields to an output field is called a **turn**
+Let's look at the different turns available in JsonMystique
+
