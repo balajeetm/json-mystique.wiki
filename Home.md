@@ -73,3 +73,25 @@ So, we are getting ready for a road trip and we are trying to gather items for t
 The input json denotes the items that exists in the house at various places and the output json specifies where these items need to be for the road trip.
 
 Cool, now that the stage is set. Let's begin
+
+The input json defines my wardrobe which has a shirt, pant and a towel. I want to put them into my backpack defined by the output json
+
+**inputJson**
+`
+{
+	"wardrobe": {
+		"shirt": {
+			"color": "red",
+			"size": "40"
+		},
+		"pant": {
+			"color": "blue",
+			"size": "39"
+		},
+		"towel": {
+			"color": "white",
+			"size": "15"
+		}
+	}
+}
+`
