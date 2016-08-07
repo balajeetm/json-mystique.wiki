@@ -61,4 +61,5 @@ You can also provide the inputJson as a Gson JsonElement instead of Java String.
 There are overloaded methods to handle the same.
 
 Alternatively, you can invoke the **transformToString** method to get the transformed json as a java string as below
+
 `String transform = jsonGenie.transformToString(string, "myruleset");`
