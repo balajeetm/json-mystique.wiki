@@ -162,4 +162,86 @@ So, let's transform the ruleset as below
 }] 
 ```
 
-> The same can be found as **test1** in the BDD (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
+> The same can be found as **test1** in the JsonGenie [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonGenieBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
+
+### Picking fields from arrays
+
+Its highly unlikely to have just one shirt in the wardrobe, let's say there were three shirts and we want to pick the first one for the trip.
+Also, there is a pouch to keep the handtowel separately, and we wish to keep the handtowel in the second rack and not the first. So the input and output json is transformed as below
+
+**inputJson**
+```json
+{
+  "wardrobe": {
+    "shirt": [
+      {
+        "color": "red",
+        "size": "40"
+      },
+      {
+        "color": "blue",
+        "size": "40"
+      },
+      {
+        "color": "orange",
+        "size": "42"
+      }
+    ],
+    "pant": {
+      "color": "blue",
+      "size": "39"
+    },
+    "towel": {
+      "color": "white",
+      "size": "15"
+    }
+  }
+}
+```
+
+**outputJson**
+```json
+{
+  "backpack": {
+    "shirt": {
+      "color": "red",
+      "size": "40"
+    },
+    "trouser": {
+      "color": "blue",
+      "length": "39"
+    },
+    "handtowel": [
+      null,
+      {
+        "color": "white"
+      }
+    ]
+  }
+}
+```
+
+> Observe how the first item in the handtowel rack of output is null, since we only filled the second item
+
+The ruleset for the above is
+```json
+[{
+	"from": ["wardrobe", "shirt", "[0]"],
+	"to": ["backpack", "shirt"]
+}, {
+	"from": ["wardrobe", "pant", "color"],
+	"to": ["backpack", "trouser", "color"]
+}, {
+	"from": ["wardrobe", "pant", "size"],
+	"to": ["backpack", "trouser", "length"]
+}, {
+	"from": ["wardrobe", "towel", "color"],
+	"to": ["backpack", "handtowel", "[1]", "color"]
+}]
+```
+##### Note - Array Index Notation - "[n]"
+The array index notation is used to denote "n"th element inside an array.
+Similarly, in the **"to"**, the array index notation is used to place the transformed item into the nth item of the array.
+JsonGenie, automatically inserts null items into the array until the indexed item.
+
+> The same can be found as **test2** in the JsonGenie [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonGenieBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
