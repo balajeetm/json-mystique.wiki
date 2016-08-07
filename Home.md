@@ -43,3 +43,17 @@ JsonGenie looks for the ruleset files with the extension **".mys"** in the class
 If you are using maven for build management, add a folder called **"jsonmystique"** to you **"src/main/resources"** and put all your ruleset files in this folder.
 
 > Remember, the extension of these files has to be **".mys"**
+
+## Step 4
+Now you are all set to use JsonGenie.
+
+Given an inputJson, invoke the below to transform the input json based on your ruleset
+
+`String inputJsonString;
+JsonElement transform = jsonGenie.transform(inputJsonString, "myruleset");`
+
+Where **inputJsonString** refers to the input json in java string format and
+**myruleset** refers to the ruleset file by name **"myruleset.mys"** in the classpath
+
+
+> Observer, you do not need to provide the extension **".mys"** when referring to the ruleset file. Just the name would suffice.
