@@ -39,5 +39,7 @@ Or if your class had access to application context
 ### Step 3
 Next, the rule set files for Json Transformation have to be added to the classpath.
 JsonGenie looks for the ruleset files with the extension **".mys"** in the classpath under a folder called **"jsonmystique"**
+
 If you are using maven for build management, add a folder called **"jsonmystique"** to you **"src/main/resources"** and put all your ruleset files in this folder.
-Remember, the extension of these files has to be **".mys"**
+
+> Remember, the extension of these files has to be **".mys"**
