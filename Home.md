@@ -17,3 +17,10 @@ The transformation is performed via a ruleSet file that specifies the mappings i
 
 The actual versions can be found in the pom file
 
+## Usage Guide
+
+### Step 1
+As previously stated, Json Mystique uses spring for dependency injection and wiring.
+Json Mystique objects thus should be added to the component scan path so that they can be boot loaded
+So if you are using Spring already, add the below Json Mystique config to the class path as below
+@Import(value={JsonMystiqueConfig.class})
