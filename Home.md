@@ -77,7 +77,6 @@ Cool, now that the stage is set. Let's begin
 The input json defines my wardrobe which has a shirt, pant and a towel. I want to put them into my backpack defined by the output json
 
 **inputJson**
-`
 {
 	"wardrobe": {
 		"shirt": {
@@ -94,4 +93,3 @@ The input json defines my wardrobe which has a shirt, pant and a towel. I want t
 		}
 	}
 }
-`
