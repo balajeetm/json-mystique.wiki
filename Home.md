@@ -44,7 +44,7 @@ If you are using maven for build management, add a folder called **"jsonmystique
 
 > Remember, the extension of these files has to be **".mys"**
 
-## Step 4
+### Step 4
 Now you are all set to use JsonGenie.
 
 Given an inputJson, invoke the below to transform the input json based on your ruleset
