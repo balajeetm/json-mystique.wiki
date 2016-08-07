@@ -25,3 +25,13 @@ Json Mystique objects thus should be added to the component scan path so that th
 So if you are using Spring already, add the below Json Mystique config to the class path as below
 
 `@Import(value={JsonMystiqueConfig.class})`
+
+### Step 2
+Autowire the JsonGenie class into the class where you wish to perform the json transform. This can be done as below
+
+`@Autowired`
+`private JsonGenie jsonGenie;`
+
+Or if your class had access to application context
+
+`JsonGenie jsonGenie = context.getBean(JsonGenie.class);`
