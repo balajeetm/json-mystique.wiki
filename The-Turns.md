@@ -62,8 +62,30 @@ That is, keeping the same eg. It will choose values "red" & "blue" respectively
   This is used to copy the transformed result to the output directly from the turn, instead of specifying the same from the rule.
 
 ### Types of Turns
-#### The Default Turn
-The default turn is a copy turn, 
+#### The Default Turn / Copy Turn
+The default turn is a copy turn.
+* The copy turn, copies fields from input Json to the output
+* When multiple fields are defined in the rule, copy turn will put all the chosen fields into a JsonArray and copy the same to the destination field
+
+##### The fields of the copy turn are as below
+```json
+{
+	"from": ["wardrobe"],
+	"to": ["suitcase", "shirt"],
+	"optional": null / true / false,
+	"turn": null / {
+		"type": null / "copy",
+		"default": null / {
+			"value": {
+				"color": "red",
+				"size": "40"
+			}
+		},
+		"from": null / "shirt",
+		"to": null / ["suitcase", "shirt"]
+	}
+}
+```
 
 * When a turn is not specified, the default turn applied is the **"Copy"**.
 * This merely copies the input field to the output
