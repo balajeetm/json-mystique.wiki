@@ -246,10 +246,50 @@ JsonGenie, automatically inserts null items into the array until the indexed ite
 
 > The same can be found as **test2** in the JsonGenie [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonGenieBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
 
-## The Turns
+## The RuleSet Structure
 
 So far, we saw simple examples where the values from input json were always copied to the output.
 Though this is the primary usecase, there are cases wherein we want to transform the input differently.
 This transformation of one or more input fields to an output field is called a **turn**
+Ruleset file as we know, is an array of rules. So far, we only saw the "from" and "to" fields of the rule. Let's see the other attributes of the rule
+
+* **to** 
+  * A fully qualified path that denotes the field in the output json that needs to be populated
+  * Will refer to only one field in the output json
+  * Is an array of strings
+  * Items in an array are denoted by the array index notation
+  * eg `"to": ["backpack", "shirt", "[0]"]`
+
+* **from**
+  * Denotes one or more fields in the input json that needs to be transformed to an output
+  * Uses a fully qualified path to denote a field
+  * When referring to a single field, is an array of strings.
+    For eg `"from": ["wardrobe", "shirt"]`
+  * When referring to multiple fields is an array of array of strings
+    For eg `
+    "from": [
+		["personal", "name"],
+		["personal", "id"]
+	]` 
+
+* **deps** 
+  * Denotes the dependencies that may be required during transformation
+  * Is a Json Object. Thus each field is uniquely identified by a key String
+  * Is available globally throughtout the transformation session
+  * We will detail this soon
+
+* **optional** 
+  * Denotes if a transformed null value, should be copied to the output
+  * Is a boolean, defaulted to false
+  * If optional is true and the transformed value is null, the value is not copied to the output
+
+* **turn** 
+  * Denotes the rule applied to transform the input field/fields to output
+  * In most cases, a json object with the structure similar to the "rule" with additional fields specific to the type of transformation
+  * Is an array of json objects, when multiple turns are specified. In such a case, each turn is evaluated in order for the input fields and the value if the first non null value is copied to the output
+
+## The Turns
+
+Turns lets you transform a set of input fields to output.
 Let's look at the different turns available in JsonMystique
 
