@@ -288,8 +288,3 @@ Ruleset file as we know, is an array of rules. So far, we only saw the "from" an
   * In most cases, a json object with the structure similar to the "rule" with additional fields specific to the type of transformation
   * Is an array of json objects, when multiple turns are specified. In such a case, each turn is evaluated in order for the input fields and the value if the first non null value is copied to the output
 
-## The Turns
-
-Turns lets you transform a set of input fields to output.
-Let's look at the different turns available in JsonMystique
-
