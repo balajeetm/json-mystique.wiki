@@ -5,6 +5,57 @@ Let's look at the different turns available in JsonMystique
 
 ### The Basic Structure of a Turn
 
+Every turn is a jsonObject, which will contain the below fields
+* **type**
+  Defines the type of the turn.
+
+That's right. "type" is the only common field amongst all turns. Based on the type of turn there are additional attributes.
+
+### In built Turns
+
+Apart from turn of type "bean" (which is used to implement custom turns)
+All the other types have the below attributes in common
+
+* **default**
+  This is used specify a default value in case the transform yields a null object
+
+* **from**
+  Further filter the input source field, for a granular object.
+  For eg. Let's assume the input json is as below
+```json
+{
+	"wardrobe": {
+		"shirt": {
+			"color": "red",
+			"size": "40"
+		},
+		"pant": {
+			"color": "blue",
+			"size": "39"
+		},
+		"towel": {
+			"color": "white",
+			"size": "15"
+		}
+	}
+}
+```
+and the from defined is `"from":["wardrobe", "shirt"]`
+This will yield the the json
+```json
+{
+  "color": "red",
+  "size": "40"
+}
+```
+
+So if the "from" of the turn is defined as `"from": ["color"]`
+It will pick "red"
+This is for granular filtering
+
+* **to**
+  This is used to copy the transformed result to the output directly from the turn, instead of specifying the same from the rule.
+
 ### Types of Turns
 #### The Default Turn
 
