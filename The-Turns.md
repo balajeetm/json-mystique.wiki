@@ -51,13 +51,19 @@ This will yield the the json
 
 So if the "from" of the turn is defined as `"from": ["color"]`
 It will pick "red"
-This is for granular filtering
+This is for granular filtering.
+
+##### Note
+If multiple fields are specified in the from of "rule". Eg. `"from": "[["wardrobe", "shirt"], ["wardrobe", "pant"]]"`
+Specifying a granular "from" in turn, will look for the field inside every field chosen in the by the rule.
+That is, keeping the same eg. It will choose values "red" & "blue" respectively
 
 * **to**
   This is used to copy the transformed result to the output directly from the turn, instead of specifying the same from the rule.
 
 ### Types of Turns
 #### The Default Turn
+The default turn is a copy turn, 
 
 * When a turn is not specified, the default turn applied is the **"Copy"**.
 * This merely copies the input field to the output
