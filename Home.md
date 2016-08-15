@@ -48,6 +48,7 @@ If you are using maven for build management, add a folder called **"jsonmystique
 Now you are all set to use JsonGenie.
 
 There are 8 methods on JsonGenie that can be used for Json transformation
+
 The first 4 methods called *"transform"* which return a GSON POJO version of the json aka JsonElement
 
 * `JsonElement transform(String inputJson, String ruleSetFile)`
@@ -75,12 +76,16 @@ The first 4 methods called *"transform"* which return a GSON POJO version of the
 
   And also pass few domain dependencies as a JsonObject
 
-You can also provide the inputJson as a Gson JsonElement instead of Java String.
-There are overloaded methods to handle the same.
-
-Alternatively, you can invoke the **transformToString** method to get the transformed json as a java string as below
+On the same lines, you can invoke the **transformToString** method to get the transformed json as a java string as below
 
 `String transform = jsonGenie.transformToString(string, "myruleset");`
+
+The overloaded methods from getting a string json are as below :
+
+* String transformToString(String inputJson, String specName)
+* String transformToString(JsonElement source, String specName)
+* String transformToString(String inputJson, String specName, JsonObject deps)
+* String transformToString(JsonElement source, String specName, JsonObject deps)
 
 ## The Rule Set File
 The rule set file is a json that specifies a list of transformations for the various fields of the input json.
