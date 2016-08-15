@@ -82,10 +82,10 @@ On the same lines, you can invoke the **transformToString** method to get the tr
 
 The overloaded methods from getting a string json are as below :
 
-* String transformToString(String inputJson, String specName)
-* String transformToString(JsonElement source, String specName)
-* String transformToString(String inputJson, String specName, JsonObject deps)
-* String transformToString(JsonElement source, String specName, JsonObject deps)
+* `String transformToString(String inputJson, String specName)`
+* `String transformToString(JsonElement source, String specName)`
+* `String transformToString(String inputJson, String specName, JsonObject deps)`
+* `String transformToString(JsonElement source, String specName, JsonObject deps)`
 
 ## The Rule Set File
 The rule set file is a json that specifies a list of transformations for the various fields of the input json.
