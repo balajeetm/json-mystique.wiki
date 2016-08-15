@@ -47,15 +47,33 @@ If you are using maven for build management, add a folder called **"jsonmystique
 ### Step 4
 Now you are all set to use JsonGenie.
 
-Given an inputJson, invoke the below to transform the input json based on your ruleset
+There are 8 methods on JsonGenie that can be used for Json transformation
+The first 4 methods called *"transform"* which return a GSON POJO version of the json aka JsonElement
 
-`String inputJsonString;
-JsonElement transform = jsonGenie.transform(inputJsonString, "myruleset");`
+* `JsonElement transform(String inputJson, String ruleSetFile)`
+  
+  Given an inputJson, invoke the above to transform the input json based on your ruleset.
+  
+  It returns GSON POJO version of the json aka JsonElement
+  
+  eg `JsonElement transform = jsonGenie.transform(inputJsonString, "myruleset");`
 
-Where **inputJsonString** refers to the input json in java string format and
-**myruleset** refers to the ruleset file by name **"myruleset.mys"** in the classpath
+  Where **inputJsonString** refers to the input json in java string format and
+  **myruleset** refers to the ruleset file by name **"myruleset.mys"** in the classpath
 
-> Observe, you do not need to provide the extension **".mys"** when referring to the ruleset file. Just the name would suffice.
+  > Observe, you do not need to provide the extension **".mys"** when referring to the ruleset file. Just the name would suffice.
+
+* `JsonElement transform(String inputJson, String ruleSetFile, JsonObject deps)`
+
+  You can pass some external dependencies/domain dependencies in the form of a JsonObject
+
+* `JsonElement transform(JsonElement sourceJson, String ruleSetFile)`
+
+  Alternatively, you can pass the input json as a Gson POJO
+
+* `JsonElement transform(JsonElement sourceJson, String ruleSetFile, JsonObject deps)`
+
+  And also pass few domain dependencies as a JsonObject
 
 You can also provide the inputJson as a Gson JsonElement instead of Java String.
 There are overloaded methods to handle the same.
