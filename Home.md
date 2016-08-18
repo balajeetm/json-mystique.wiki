@@ -27,27 +27,27 @@ So if you are using Spring already, add the below Json Mystique config to the cl
 `@Import(value={JsonMystiqueConfig.class})`
 
 ### Step 2
-Autowire the JsonGenie class into the class where you wish to perform the json transform. This can be done as below
+Autowire the JsonMystique class into the class where you wish to perform the json transform. This can be done as below
 
 `@Autowired`
-`private JsonGenie jsonGenie;`
+`private JsonMystique jsonMystique;`
 
 Or if your class had access to application context
 
-`JsonGenie jsonGenie = context.getBean(JsonGenie.class);`
+`JsonMystique jsonMystique = context.getBean(JsonMystique.class);`
 
 ### Step 3
 Next, the rule set files for Json Transformation have to be added to the classpath.
-JsonGenie looks for the ruleset files with the extension **".mys"** in the classpath under a folder called **"jsonmystique"**
+JsonMystique looks for the ruleset files with the extension **".mys"** in the classpath under a folder called **"jsonmystique"**
 
 If you are using maven for build management, add a folder called **"jsonmystique"** to you **"src/main/resources"** and put all your ruleset files in this folder.
 
 > Remember, the extension of these files has to be **".mys"**
 
 ### Step 4
-Now you are all set to use JsonGenie.
+Now you are all set to use JsonMystique.
 
-There are 8 methods on JsonGenie that can be used for Json transformation
+There are 8 methods on JsonMystique that can be used for Json transformation
 
 The first 4 methods called *"transform"* which return a GSON POJO version of the json aka JsonElement
 
@@ -57,7 +57,7 @@ The first 4 methods called *"transform"* which return a GSON POJO version of the
   
   It returns GSON POJO version of the json aka JsonElement
   
-  eg `JsonElement transform = jsonGenie.transform(inputJsonString, "myruleset");`
+  eg `JsonElement transform = jsonMystique.transform(inputJsonString, "myruleset");`
 
   Where **inputJsonString** refers to the input json in java string format and
   **myruleset** refers to the ruleset file by name **"myruleset.mys"** in the classpath
@@ -78,7 +78,7 @@ The first 4 methods called *"transform"* which return a GSON POJO version of the
 
 On the same lines, you can invoke the **transformToString** method to get the transformed json as a java string as below
 
-`String transform = jsonGenie.transformToString(string, "myruleset");`
+`String transform = jsonMystique.transformToString(string, "myruleset");`
 
 The overloaded methods from getting a string json are as below :
 
@@ -185,7 +185,7 @@ So, let's transform the ruleset as below
 }] 
 ```
 
-> The same can be found as **test1** in the JsonGenie [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonGenieBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
+> The same can be found as **test1** in the JsonMystique [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonGenieBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
 
 ### Picking fields from arrays
 
@@ -265,9 +265,9 @@ The ruleset for the above is
 ##### Note - Array Index Notation - "[n]"
 The array index notation is used to denote "n"th element inside an array.
 Similarly, in the **"to"**, the array index notation is used to place the transformed item into the nth item of the array.
-JsonGenie, automatically inserts null items into the array until the indexed item.
+JsonMystique, automatically inserts null items into the array until the indexed item.
 
-> The same can be found as **test2** in the JsonGenie [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonGenieBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
+> The same can be found as **test2** in the JsonMystique [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonGenieBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
 
 ## The RuleSet Structure
 
