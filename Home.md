@@ -85,6 +85,8 @@ The input json denotes the items that exists in the house at various places and 
 
 Cool, now that the stage is set. Let's begin
 
+For starters, let's understand a simple usage of mystique and then later go deeper down the rabbit hole.
+
 ### Simple copy of fields
 The input json defines my wardrobe which has a shirt, pant and a towel. I want to put them into my backpack defined by the output json
 
@@ -152,126 +154,23 @@ The ruleset file for the above is
 
 So we see the ruleset is a simple array of transformations, specifying where to pick the field **"from"** and where to paste the corresponding field **"to"**. In this case, we have done nothing but a mere copy of fields, so, no other metadata is needed
 
-Observe here, that unlike the fields of pant and towel, the fields of shirt are copied as is, so instead of copying every field from shirt, we can copy the entire shirt json itself.
+## The RuleSet/Tarot Structure
 
-After all, **json mystique, let's you transform/copy any json field, be it primitive (string, number, boolean) or complex (array/object)**
-
-So, let's transform the ruleset as below
-```json
-[{
-	"from": ["wardrobe", "shirt"],
-	"to": ["backpack", "shirt"]
-}, {
-	"from": ["wardrobe", "pant", "color"],
-	"to": ["backpack", "trouser", "color"]
-}, {
-	"from": ["wardrobe", "pant", "size"],
-	"to": ["backpack", "trouser", "length"]
-}, {
-	"from": ["wardrobe", "towel", "color"],
-	"to": ["backpack", "handtowel", "color"]
-}] 
-```
-
-> The same can be found as **test1** in the JsonMystique [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonGenieBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
-
-### Picking fields from arrays
-
-Its highly unlikely to have just one shirt in the wardrobe, let's say there were three shirts and we want to pick the first one for the trip.
-Also, there is a pouch to keep the handtowel separately, and we wish to keep the handtowel in the second rack and not the first. So the input and output json is transformed as below
-
-**inputJson**
-```json
-{
-  "wardrobe": {
-    "shirt": [
-      {
-        "color": "red",
-        "size": "40"
-      },
-      {
-        "color": "blue",
-        "size": "40"
-      },
-      {
-        "color": "orange",
-        "size": "42"
-      }
-    ],
-    "pant": {
-      "color": "blue",
-      "size": "39"
-    },
-    "towel": {
-      "color": "white",
-      "size": "15"
-    }
-  }
-}
-```
-
-**outputJson**
-```json
-{
-  "backpack": {
-    "shirt": {
-      "color": "red",
-      "size": "40"
-    },
-    "trouser": {
-      "color": "blue",
-      "length": "39"
-    },
-    "handtowel": [
-      null,
-      {
-        "color": "white"
-      }
-    ]
-  }
-}
-```
-
-> Observe how the first item in the handtowel rack of output is null, since we only filled the second item
-
-The ruleset for the above is
-```json
-[{
-	"from": ["wardrobe", "shirt", "[0]"],
-	"to": ["backpack", "shirt"]
-}, {
-	"from": ["wardrobe", "pant", "color"],
-	"to": ["backpack", "trouser", "color"]
-}, {
-	"from": ["wardrobe", "pant", "size"],
-	"to": ["backpack", "trouser", "length"]
-}, {
-	"from": ["wardrobe", "towel", "color"],
-	"to": ["backpack", "handtowel", "[1]", "color"]
-}]
-```
-##### Note - Array Index Notation - "[n]"
-The array index notation is used to denote "n"th element inside an array.
-Similarly, in the **"to"**, the array index notation is used to place the transformed item into the nth item of the array.
-JsonMystique, automatically inserts null items into the array until the indexed item.
-
-> The same can be found as **test2** in the JsonMystique [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonGenieBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
-
-## The RuleSet Structure
-
-So far, we saw simple examples where the values from input json were always copied to the output.
+So far, we saw a simple example where the values from input json were blindly copied to the output.
 Though this is the primary usecase, there are cases wherein we want to transform the input differently.
 This transformation of one or more input fields to an output field is called a **turn**
-Ruleset file as we know, is an array of rules. So far, we only saw the "from" and "to" fields of the rule. Let's see the other attributes of the rule
+Ruleset file as we know, is an array of rules/tarots. So far, we only saw the "from" and "to" fields of the tarot. There are other attributes that you can use to get more granular control on the turn. Let's go through them
 
-* **to** 
+* [**to**]("TODO") 
   * A fully qualified path that denotes the field in the output json that needs to be populated
   * Will refer to only one field in the output json
   * Is an array of strings
-  * Items in an array are denoted by the array index notation
+  * Items in an array are denoted by the [array index notation]("TODO")
   * eg `"to": ["backpack", "shirt", "[0]"]`
 
-* **from**
+Click [here]("TODO") for more details on **to**
+
+* [**from**]("TODO")
   * Denotes one or more fields in the input json that needs to be transformed to an output
   * Uses a fully qualified path to denote a field
   * When referring to a single field, is an array of strings.
@@ -281,22 +180,42 @@ Ruleset file as we know, is an array of rules. So far, we only saw the "from" an
     "from": [
 		["personal", "name"],
 		["personal", "id"]
-	]` 
+	]`
 
-* **deps** 
-  * Denotes the dependencies that may be required during transformation
-  * Is a Json Object. Thus each field is uniquely identified by a key String
-  * Is available globally throughtout the transformation session
-  * We will detail this soon
+Click [here]("TODO") for more details on **from**
 
-* **optional** 
+* [**turn**]("TODO") 
+  * Denotes the rule/tarot to apply and thereby transform the input field/fields to output
+  * Is a json object, with attributes defining the type of turn and other specifications defining the tarot for the transformation
+  * In most cases, the json structure of a turn is similar to that of a tarot "rule" with additional fields specific to the type of transformation applied
+
+Click [here]("TODO") for more details on **turn**
+
+* [**optional**]("TODO") 
+  * Not all transformations will return a non null value
   * Denotes if a transformed null value, should be copied to the output
   * Is a boolean, defaulted to false
   * If optional is true and the transformed value is null, the value is not copied to the output
 
-* **turn** 
-  * Denotes the rule applied to transform the input field/fields to output
-  * In most cases, a json object with the structure similar to the "rule" with additional fields specific to the type of transformation
-  * Is an array of json objects, when multiple turns are specified. In such a case, each turn is evaluated in order for the input fields and the value of the first non null value is copied to the output
+Click [here]("TODO") for more details on **optional**
+
+* [**deps**]("TODO") 
+  * Some transformations require external/domain dependencies
+  * Some dependencies are available in the input json and can thus be processed before starting the transformation
+  * The attribute denotes the dependencies that may be required during transformation
+  * Is a Json Array
+  * The json structure of the object within the array is exactly the same as the turn. Basically, we can define a list of turns to populate the dependencies
+  * Is available globally throughtout the transformation session
+
+Click [here]("TODO") for more details on **deps**
+
+* [**aces**]("TODO") 
+  * Sometimes, we may need to preprocess part of the input source before executing the transform
+  * Is a json object
+  * The json object contains a number of fields, where each field is a [**turn**]("TODO")
+  * Json Mystique parses the ace and executes these turns and updates the ace object with the output of the turn
+  * This transformed output can now be used to during the execution of the tarot
+
+Click [here]("TODO") for more details on **aces**
 
 Let's try to understand **[Turns](https://github.com/balajeetm/json-mystique/wiki/The-Turns)** further.
