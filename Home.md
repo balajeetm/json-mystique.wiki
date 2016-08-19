@@ -9,6 +9,10 @@ So if you are using Spring already, add the below Json Mystique config to the cl
 
 `@Import(value={JsonMystiqueConfig.class})`
 
+If you are using xml as a spring configuration file, add the below
+
+`<context:component-scan base-package="com.futuresight.util.mystique" />`
+
 ### Step 2
 Autowire the JsonMystique class into the class where you wish to perform the json transform. This can be done as below
 
@@ -72,6 +76,7 @@ The overloaded methods from getting a string json are as below :
 
 ## The Rule Set File
 The rule set file is a json that specifies a list of transformations for the various fields of the input json.
+These transformations are called rules/tarots.
 Let's take up an example and build the rule set file incrementally.
 
 ### Time for a road trip 
