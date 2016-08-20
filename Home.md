@@ -25,9 +25,9 @@ Or if your class had access to application context
 
 ### Step 3
 Next, the rule set files for Json Transformation have to be added to the classpath.
-JsonMystique looks for the ruleset files with the extension **".mys"** in the classpath under a folder called **"jsonmystique"**
+JsonMystique looks for the ruleset files with the extension **".mys"** in the classpath under a folder called **"jsonmystique"**. These files can also be found in sub-folders under "jsonmystique" folder. So if you want to group your mystique tarot files based on your domain, feel free to do so
 
-If you are using maven for build management, add a folder called **"jsonmystique"** to you **"src/main/resources"** and put all your ruleset files in this folder.
+If you are using maven for build management, add a folder called **"jsonmystique"** to your **"src/main/resources"** and put all your ruleset files in this folder.
 
 > Remember, the extension of these files has to be **".mys"**
 
