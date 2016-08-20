@@ -158,7 +158,7 @@ So we see the ruleset is a simple array of transformations, specifying where to 
 
 So far, we saw a simple example where the values from input json were blindly copied to the output.
 Though this is the primary usecase, there are cases wherein we want to transform the input differently.
-This transformation of one or more input fields to an output field is called a **turn**
+This transformation of one or more input fields to an output field is called a **turn**.
 Ruleset file as we know, is an array of rules/tarots. So far, we only saw the "from" and "to" fields of the tarot. There are other attributes that you can use to get more granular control on the turn. Let's go through them
 
 * [**to**]("TODO") 
