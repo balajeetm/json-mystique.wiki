@@ -1,9 +1,5 @@
 The features of **"to"** are as below
 
-Is an array of strings
-Items in an array are denoted by the array index notation
-eg "to": ["backpack", "shirt", "[0]"]
-
 * The attribute "to" can either appear in a tarot/rule json or within the turn json object.
 * This attribute refers to a single field in the output json that needs to be populated
 * The output field is denoted as a fully qualified path, as an array of json strings
