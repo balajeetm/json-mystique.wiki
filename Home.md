@@ -161,14 +161,14 @@ Though this is the primary usecase, there are cases wherein we want to transform
 This transformation of one or more input fields to an output field is called a **turn**.
 Ruleset file as we know, is an array of rules/tarots. So far, we only saw the "from" and "to" fields of the tarot. There are other attributes that you can use to get more granular control on the turn. Let's go through them
 
-* [**to**]("https://github.com/balajeetm/json-mystique/wiki/Attribute-To") 
+* [**to**](https://github.com/balajeetm/json-mystique/wiki/Attribute-To) 
   * A fully qualified path that denotes the field in the output json that needs to be populated
   * Will refer to only one field in the output json
   * Is an array of strings
   * Items in an array are denoted by the [array index notation]("TODO")
   * eg `"to": ["backpack", "shirt", "[0]"]`
 
-Click [here]("https://github.com/balajeetm/json-mystique/wiki/Attribute-To") for more details on **to**
+Click [here](https://github.com/balajeetm/json-mystique/wiki/Attribute-To) for more details on **to**
 
 * [**from**]("TODO")
   * Denotes one or more fields in the input json that needs to be transformed to an output
