@@ -165,7 +165,7 @@ Ruleset file as we know, is an array of rules/tarots. So far, we only saw the "f
   * A fully qualified path that denotes the field in the output json that needs to be populated
   * Will refer to only one field in the output json
   * Is an array of strings
-  * Items in an array are denoted by the [array index notation]("TODO")
+  * Items in an array are denoted by the [array index notation](https://github.com/balajeetm/json-mystique/wiki/Attribute-To#array-index-notation---n)
   * eg `"to": ["backpack", "shirt", "[0]"]`
 
 Click [here](https://github.com/balajeetm/json-mystique/wiki/Attribute-To) for more details on **to**
