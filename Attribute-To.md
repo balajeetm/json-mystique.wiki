@@ -56,6 +56,32 @@ Sounds reasonable. How do we full quantify an item within an array?
 
 ### Array Index Notation - "[n]"
 The array index notation is used to denote "n"th element inside an array.
-If you want pick the "n"th item in an array, 
-Similarly, in the **"to"**, the array index notation is used to place the transformed item into the nth item of the array.
-JsonMystique, automatically inserts null items into the array until the indexed item.
+If you want pick the "n"th item in an array, just add in the index "n" in the array of strings that qualify the path within square backets ([]) 
+
+If you use this notation to denote a path in the output json, for eg. index 3, JsonMystique, automatically inserts null items into the array until the indexed item, if the items do not exist until that item
+
+For eg. For the input json below
+  ```json
+  {
+    "employee": {
+      "roles": [
+        "developer",
+        "scrummaster",
+        "architect"
+      ]
+    }
+  }
+  ```
+
+The fully quantified path
+`["employee", "roles", "[2]"]` denotes the role architect.
+
+### Why is the index of the array specified as a separate string - ["array[n]"] vs ["array", "[n]"]
+
+One might wonder, why unlike in programming languages, where the nth element in an array is specified as "array[n]", in json mystique notation, the nth elements requires you to specify the field denoting the array in the separate string and the index as a separate string.
+
+The reason is exactly same as why is chose the array of strings to fully qualify the field. In json the field name is a valid string. It can be any string and can include any special characters. There might be field names with square braces. Just to avoid such conflicts and ensure the identification of a field is always **unambiguous**, it is chosen to specify the index as a separate string
+
+Like the say, simple is better than complex but remember - slightly complex is better than ambiguous
+
+> Note - If there is a field in the json whose field name is "[string]", it would still not conflict with json mystique. Json mystique looks for an integer index within suare brackets, else considers them as field names. However, if the fieldname itself is an integer within square braces and json mystique would not be able to access it
