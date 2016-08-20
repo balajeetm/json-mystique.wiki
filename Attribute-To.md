@@ -53,3 +53,9 @@ Would it be any better if we chose to use a non frequent character like "carot"(
 **Ofcourse NOT**. We would only be delaying the problem. Since the field name can be any valid string, We decided to use an array of strings to fully quantify a field.
 
 Sounds reasonable. How do we full quantify an item within an array?
+
+### Array Index Notation - "[n]"
+The array index notation is used to denote "n"th element inside an array.
+If you want pick the "n"th item in an array, 
+Similarly, in the **"to"**, the array index notation is used to place the transformed item into the nth item of the array.
+JsonMystique, automatically inserts null items into the array until the indexed item.
