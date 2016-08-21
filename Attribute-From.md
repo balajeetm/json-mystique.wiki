@@ -69,8 +69,8 @@ The ruleset file for the above is
 }]
 ```
 
-> Note - You can see the usage of from within turn.
+> **Note** - You can see the usage of from within turn.
 For every shirt picked from the wardrobe, now the shirt json becomes the source element. If we want to granularly pick attributes out of this source json that the turn operates on, we can use the "from" attribute within the turn.
 Since we are interested in only the color, we picked only the color
 
-> Observe - That since the "foreach" operates on every item in an array, the return type of this transformation is an array. Every transformation performed by the turn is put into an array and copied to the destination as specified by the "to" attribute
+**Observe** - That since the "foreach" operates on every item in an array, the return type of this transformation is an array. Every transformation performed by the turn is put into an array and copied to the destination as specified by the "to" attribute
