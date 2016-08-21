@@ -46,11 +46,104 @@ Default is a json object that can contain the below attributes
 * value
  * The value attribute can be any any json element - a primitive (string, number, boolean), json object or a json array
  * If the value attribute is specified in the default, the value of the default is promptly copied to the destination if the result of the transformation is a null value
+ 
+  eg.
+  Let's get back to packing shirts from wardrobe. We saw the shirts had attributes "color" and "size". However, white shirts do not have color specified but when we pack it into the backpack we want to default the color to white if none is specified
+    
+  **inputJson**
+  ```json
+  {
+    "wardrobe": {
+      "shirt": [
+        {
+          "color": "red",
+          "size": "40"
+        },
+        {
+          "size": "40"
+        }
+      ]
+    }
+  }
+  ```
+  
+  **outputJson**
+  ```json
+  {
+    "backpack": {
+      "shirts": [
+        "red",
+        "white"
+      ]
+    }
+  }
+  ```
+  
+  The ruleset file for the above is
+  **Ruleset**
+  ```json
+  [{
+  	"from": ["wardrobe", "shirt", "[*]"],
+  	"to": ["backpack", "shirts"],
+  	"turn": {
+  		"from": ["color"],
+  		"default": {
+  			"value": "white"
+  		}
+  	}
+  }]
+  ```
 
 * turn
  * This field is considered only if the value attribute is not specified
  * This is a json object that specifies a turn
  * Thus a turn, can internally call another turn in case a null value is returned
+
+  eg.
+  While packing items for the road trip, we want to carry our reading glasses. So we check the wardrobe to see if the spare glasses are present, if not, we pack the reading glasses. So the input and output json for this would be
+
+  **inputJson**
+  ```json
+  {
+    "wardrobe": {
+      "readingGlass": {
+        "type": "frameless",
+        "lens": "bifocal"
+      }
+    }
+  }
+  ```
+  
+  **outputJson**
+  ```json
+  {
+    "backpack": {
+      "glass": {
+        "type": "frameless",
+        "lens": "bifocal"
+      }
+    }
+  }
+  ```
+  
+  The ruleset file for the above is
+  **Ruleset**
+  ```json
+  [{
+ 	"from": ["wardrobe"],
+ 	"to": ["backpack", "glass"],
+ 	"turn": {
+ 		"from": ["spareGlasses"],
+ 		"default": {
+ 			"turn": {
+ 				"from": ["readingGlass"]
+ 			}
+ 		}
+ 	}
+ }]
+  ```
+
+  > The same can be found as **default04** in the JsonMystique [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonMystiqueBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
 
 Apart from the above, there can be many other attributes, each attributes defined depends on the type of turn used.
 For more details on turn refer [Turn]("TODO")
