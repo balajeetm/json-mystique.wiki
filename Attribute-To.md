@@ -86,4 +86,4 @@ The reason is exactly same as why is chose the array of strings to fully qualify
 
 Like the say, simple is better than complex but remember - slightly complex is better than ambiguous
 
-> Note - If there is a field in the json whose field name is "[string]", it would still not conflict with json mystique. Json mystique looks for an integer index within suare brackets, else considers them as field names. However, if the fieldname itself is an integer within square braces and json mystique would not be able to access it
+> Note - If there is a field in the json whose field name is "[string]", it would still not conflict with json mystique. Json mystique looks for an integer index within square brackets, else considers them as field names. However, if the fieldname itself is an integer within square braces, then json mystique would not be able to access it
