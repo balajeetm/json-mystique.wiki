@@ -8,6 +8,9 @@ The features of **from** are as below
 * The attribute can refer to single or multiple fields from any combination of above said parts
 * The referred fields are passed to the turn, in the order in which they are specified
 * Each field, similar to "to", are denoted by a fully qualified path which is an [array of strings](https://github.com/balajeetm/json-mystique/wiki/Attribute-To#why-is-the-fully-qualified-path-an-array-of-strings)
+* Multiple fields can be denoted by using an array of fully qualified paths, i.e, an array of array of strings 
+  
+  For eg  `"from": [ ["personal", "name"], ["personal", "id"] ]`. This picks two fields from the input source json
 * Items in an array are denoted by the [array index notation](https://github.com/balajeetm/json-mystique/wiki/Attribute-To#array-index-notation---n)
 * If a particular turn needs to be executed for each item of an input source array field, use the [for each](https://github.com/balajeetm/json-mystique/wiki/Attribute-From#for-each-notation) notation
 
