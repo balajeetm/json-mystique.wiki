@@ -40,5 +40,17 @@ Turn can contain any number of fields as the need demands. But few fields will e
  * This is a json object
  * The structure of default is as below
 
+### The structure of Default
+
+Default is a json object that can contain the below attributes
+* value
+ * The value attribute can be any any json element - a primitive (string, number, boolean), json object or a json array
+ * If the value attribute is specified in the default, the value of the default is promptly copied to the destination if the result of the transformation is a null value
+
+* turn
+ * This field is considered only if the value attribute is not specified
+ * This is a json object that specifies a turn
+ * Thus a turn, can internally call another turn in case a null value is returned
+
 Apart from the above, there can be many other attributes, each attributes defined depends on the type of turn used.
 For more details on turn refer [Turn]("TODO")
