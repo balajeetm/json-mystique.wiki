@@ -170,7 +170,7 @@ Ruleset file as we know, is an array of rules/tarots. So far, we only saw the "f
 
 Click [here](https://github.com/balajeetm/json-mystique/wiki/Attribute-To) for more details on **to**
 
-* [**from**]("TODO")
+* [**from**](https://github.com/balajeetm/json-mystique/wiki/Attribute-From)
   * Denotes one or more fields in the input json that needs to be transformed to an output
   * Uses a fully qualified path to denote a field
   * When referring to a single field, is an array of strings.
@@ -182,24 +182,24 @@ Click [here](https://github.com/balajeetm/json-mystique/wiki/Attribute-To) for m
 		["personal", "id"]
 	]`
 
-Click [here]("TODO") for more details on **from**
+Click [here](https://github.com/balajeetm/json-mystique/wiki/Attribute-From) for more details on **from**
 
-* [**turn**]("TODO") 
+* [**turn**](https://github.com/balajeetm/json-mystique/wiki/Attribute-Turn) 
   * Denotes the rule/tarot to apply and thereby transform the input field/fields to output
   * Is a json object, with attributes defining the type of turn and other specifications defining the tarot for the transformation
   * In most cases, the json structure of a turn is similar to that of a tarot "rule" with additional fields specific to the type of transformation applied
 
-Click [here]("TODO") for more details on **turn**
+Click [here](https://github.com/balajeetm/json-mystique/wiki/Attribute-Turn) for more details on **turn**
 
-* [**optional**]("TODO") 
+* [**optional**](https://github.com/balajeetm/json-mystique/wiki/Attribute-Optional) 
   * Not all transformations will return a non null value
   * Denotes if a transformed null value, should be copied to the output
   * Is a boolean, defaulted to false
   * If optional is true and the transformed value is null, the value is not copied to the output
 
-Click [here]("TODO") for more details on **optional**
+Click [here](https://github.com/balajeetm/json-mystique/wiki/Attribute-Optional) for more details on **optional**
 
-* [**deps**]("TODO") 
+* [**deps**](https://github.com/balajeetm/json-mystique/wiki/Attribute-Deps) 
   * Some transformations require external/domain dependencies
   * Some dependencies are available in the input json and can thus be processed before starting the transformation
   * The attribute denotes the dependencies that may be required during transformation
@@ -207,15 +207,15 @@ Click [here]("TODO") for more details on **optional**
   * The json structure of the object within the array is exactly the same as the turn. Basically, we can define a list of turns to populate the dependencies
   * Is available globally throughtout the transformation session
 
-Click [here]("TODO") for more details on **deps**
+Click [here](https://github.com/balajeetm/json-mystique/wiki/Attribute-Deps) for more details on **deps**
 
-* [**aces**]("TODO") 
+* [**aces**](https://github.com/balajeetm/json-mystique/wiki/Attribute-Aces) 
   * Sometimes, we may need to preprocess part of the input source before executing the transform
   * Is a json object
-  * The json object contains a number of fields, where each field is a [**turn**]("TODO")
+  * The json object contains a number of fields, where each field is a [**turn**](https://github.com/balajeetm/json-mystique/wiki/Attribute-Turn)
   * Json Mystique parses the ace and executes these turns and updates the ace object with the output of the turn
   * This transformed output can now be used to during the execution of the tarot
 
-Click [here]("TODO") for more details on **aces**
+Click [here](https://github.com/balajeetm/json-mystique/wiki/Attribute-Aces) for more details on **aces**
 
 Let's try to understand **[Turns](https://github.com/balajeetm/json-mystique/wiki/The-Turns)** further.
