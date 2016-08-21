@@ -74,3 +74,5 @@ For every shirt picked from the wardrobe, now the shirt json becomes the source 
 Since we are interested in only the color, we picked only the color
 
 **Observe** - That since the "foreach" operates on every item in an array, the return type of this transformation is an array. Every transformation performed by the turn is put into an array and copied to the destination as specified by the "to" attribute
+
+> The same can be found as **forEach03** in the JsonMystique [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonMystiqueBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
