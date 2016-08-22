@@ -22,7 +22,7 @@ Aces however can be defined as a local dependency whose lifetime is only until t
 
 Why would this be needed?
 
-## How do you retrieve a field from aces - @ace notation
+## @ace notation - How do you retrieve a field from aces
 
 Let's say while execution of a tarot, one the source fields needs to be picked from aces and not the input json (remember not all dependencies are created from input json, we can insert domain dependencies while invoking the transform method on Json Mystique) or dependencies, how does one do it?
 
@@ -95,7 +95,7 @@ However, if you want to naviagate through a json whose first field is "@ace", js
 Though, json mystique tries its best to keep the fully qualified path unambiguous, there are certain areas where we need to sacrifice unambiguity to handle complexity (complex use cases)
 
 
-## What if the value of the output field is not static but dependent on a field in the input json - @value notation
+## @value notation - What if the value of the output field is not static but dependent on a field in the input json
 
 Observe here in the previous example, we had hard coded the case name to "leatherCase". This is wrong. We actually want to place it into the leatherCase because the spectacleCase name is leatherCase. Which means the name of a field in the output is dependent on the input field which is spectacle case. This is where the **"@value"** notation will come in handy
 
@@ -106,14 +106,31 @@ Let's modify the rule file as below
 ```json
 [{
 	"from": ["@ace(readingGlasses)", "[0]"],
-	"to": ["backpack", "@value(case)"],
+	"to": ["backpack", "@value(case, name)"],
 	"aces" : {
 		"readingGlasses": {
 			"from": ["wardrobe", "spectacles"]
 		},
 		"case": {
-			"from": ["wardrobe", "spectacleCase", "name"]
+			"from": ["wardrobe", "spectacleCase"]
 		}
 	}
 }]
 ```
+
+If you observe what is done, we created another ace which kept a local copy of the spectacleCase and stored it in a variable called case.
+
+Then, in our fully qualified path that denotes the destination field ("to"), we used the @value notation.
+
+The @value notation tells JsonMystique to parse the ace. It first the splits the string within the brackets of "@value" based on character ','. Each string now qualifies the fields within the ace. In this case, it looks for a variable named "case" within aces and from the "case" field, gets the attribute by name "name".
+
+## Difference between @ace and @value
+
+The "@ace" notation tells JsonMystique to look for a source field in aces. It basically just tells JsonMystique where to pick the source from. So
+* @deps, means look for the source in dependencies
+* @ace, means look for the source in aces
+* if none specified, look in the input json
+
+The "@value" notation however makes JsonMystique to pick the field from aces, parse it and get the fieldValue which can then be used to specify a string in the fully qualified path of a field.
+
+As previously said, "@value" is generally used when a fieldname in the output is dependent on the input
