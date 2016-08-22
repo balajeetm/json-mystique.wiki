@@ -43,4 +43,6 @@ So the language and colors can be accessed anywhere during the transformation se
 * Each item within the array is a [tarot/rule](https://github.com/balajeetm/json-mystique/wiki#the-rulesettarot-structure)
 * So the deps, basically defines rules to transform parts of the input json via the Tarots
 * These transformed objects are populated in the dependency json and not the output json
-* For each Tarot, the rules specified in the deps are executed before executing the tarot 
+* For each Tarot, the rules specified in the deps are executed before executing the tarot
+
+More details of deps can be seen @ [GetFromDeps]("TODO")
