@@ -46,3 +46,20 @@ So the language and colors can be accessed anywhere during the transformation se
 * For each Tarot, the rules specified in the deps are executed before executing the tarot
 
 More details of deps can be seen @ [GetFromDeps]("TODO")
+
+## How does one read values from deps - @deps notation
+
+Let's say while execution of a tarot, one the source fields need to be picked from dependencies and not the input json (remember not all dependencies are created from input json, we can insert domain dependencies while invoking the transform method on Json Mystique), how does one do it?
+
+In the above example, let say we want to read the first language. The from for the above should be defined as below :
+
+`"from": ["@deps", "languages", "[0]"]`
+
+Observe that the first string in the fully qualified path denoted by the array of strings is "@deps". This tells mystique to look for the source fields in dependencies and not in the input json
+
+### What if my field is named @deps
+
+Json Mystique looks for "@deps" as the first string in the fully qualified path, anywhere else when it is encountered, it is considered as a field name.
+However, if you want to naviagate through a json whose first field is "@deps", json mystique will not be able to retrieve that field.
+
+Though, json mystique tries its best to keep the fully qualified path unambiguous, there are certain areas where we need to sacrifice unambiguity to handle complexity (complex use cases)
