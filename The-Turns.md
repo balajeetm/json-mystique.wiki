@@ -7,17 +7,17 @@ Turns eventually determine the transformation logic that needs to be applied on 
 There can be different type is these turns. Its no surprise that the type attribute of a turn is determines the type of turn.
 
 Let's look at the different turns available in JsonMystique. For simplicity, we'll refer to the mystique turns as MysTurn
-* The [Copy MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Copy)
-* The [Concat MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Concat)
-* The [Condition MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Condition)
-* The [Constant MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Constant)
-* The [Date MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Date)
-* The [GetFromDeps MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-GetFromDeps)
-* The [Mystique MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Mystique)
-* The [ArrayToMap MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-ArrayToMap)
-* The [StringUtils MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-StringUtils)
-* The [Chain MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Chain)
-* The [Toggle MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Toggle)
+* The [Copy MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Copy)
+* The [Concat MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Concat)
+* The [Condition MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Condition)
+* The [Constant MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Constant)
+* The [Date MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Date)
+* The [GetFromDeps MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-GetFromDeps)
+* The [Mystique MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Mystique)
+* The [ArrayToMap MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-ArrayToMap)
+* The [StringUtils MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-StringUtils)
+* The [Chain MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Chain)
+* The [Toggle MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Toggle)
 
 
 
