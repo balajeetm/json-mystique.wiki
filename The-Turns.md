@@ -1,15 +1,27 @@
 ## The Turns
 
 Turns lets you transform a set of input fields to output.
-Let's look at the different turns available in JsonMystique
+We saw the structure of a [turn](https://github.com/balajeetm/json-mystique/wiki/Attribute-Turn)
 
-### The Basic Structure of a Turn
+Turns eventually determine the transformation logic that needs to be applied on the selected input source fields
+There can be different type is these turns. Its no surprise that the type attribute of a turn is determines the type of turn.
 
-Every turn is a jsonObject, which will contain the below fields
-* **type**
-  Defines the type of the turn.
+Let's look at the different turns available in JsonMystique. For simplicity, we'll refer to the mystique turns as MysTurn
+* The [Copy MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Copy)
+* The [Concat MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Concat)
+* The [Condition MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Condition)
+* The [Constant MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Constant)
+* The [Date MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Date)
+* The [GetFromDeps MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-GetFromDeps)
+* The [Mystique MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Mystique)
+* The [ArrayToMap MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-ArrayToMap)
+* The [StringUtils MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-StringUtils)
+* The [Chain MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Chain)
+* The [Toggle MysTurn](https://github.com/balajeetm/json-mystique/wiki/MysTurn-Toggle)
 
-That's right. "type" is the only common field amongst all turns. Based on the type of turn there are additional attributes.
+
+
+
 
 ### In built Turns
 
