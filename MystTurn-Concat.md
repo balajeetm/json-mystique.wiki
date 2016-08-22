@@ -1,5 +1,6 @@
 The features of the Concat MystTurn is as below:
 
+* If the type is specified, the value should be equal to "concat"
 * The Concat MystTurn, concatenates multiple source fields using a configured separator
 * The Concat MystTurn can operate on multiple source fields
 * When multiple fields are defined in the rule, this turn will stringify every source field and concatenate them using the configured separator
