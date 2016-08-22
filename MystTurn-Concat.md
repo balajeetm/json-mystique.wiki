@@ -71,6 +71,8 @@ The ruleset file for the above is
 
 * separator
  * This attribute is of type string
+ * This defines the separator that needs to be used for concatenation
+ * If no separator is specified, it uses an empty string
 
 ## Structure of the Concat MystTurn
 
