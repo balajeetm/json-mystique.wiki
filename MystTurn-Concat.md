@@ -69,7 +69,8 @@ The ruleset file for the above is
 
 ## Additional attributes for Concat MystTurn
 
-None
+* separator
+ * This attribute is of type string
 
 ## Structure of the Concat MystTurn
 
