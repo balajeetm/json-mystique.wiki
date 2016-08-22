@@ -2,6 +2,7 @@ The features of the Copy MystTurn is as below:
 
 * This is the default turn, i.e, if a turn is not specified or if the type attribute within a turn is not specified, it is presumed to be a Copy MystTurn
 * The Copy MystTurn, blindly copies fields from input Json to the output
+* The Copy MystTurn can operate on multiple source fields
 * When multiple fields are defined in the rule, copy turn will put all the chosen fields into a JsonArray and copy the same to the destination field
 * Copy MystTurn requires no other additional metadata
 
