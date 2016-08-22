@@ -1,4 +1,4 @@
-* [Home](https://github.com/balajeetm/json-mystique/wiki)
+* [Usage Guide](https://github.com/balajeetm/json-mystique/wiki)
  * [Attribute To](https://github.com/balajeetm/json-mystique/wiki/Attribute-To)
  * [Attribute From](https://github.com/balajeetm/json-mystique/wiki/Attribute-From)
  * [Attribute Turn](https://github.com/balajeetm/json-mystique/wiki/Attribute-Turn)
