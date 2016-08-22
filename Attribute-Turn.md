@@ -20,9 +20,48 @@ Turn can contain any number of fields as the need demands. But few fields will e
  * If the type is not specified, it is assumed to be a turn of type ["copy"]("TODO")
 
 * from
- * As explained before, this is to granularly chose a field from the input json
+ * As explained before, this is to granularly choose a field from the input json
  * Is a fully qualified path denoted by an array of strings
  * More details can be found [here](https://github.com/balajeetm/json-mystique/wiki/Attribute-From)
+
+  For eg. Let's assume the input json is as below
+
+  ```json
+  {
+	"wardrobe": {
+		"shirt": {
+			"color": "red",
+			"size": "40"
+		},
+		"pant": {
+			"color": "blue",
+			"size": "39"
+		},
+		"towel": {
+			"color": "white",
+			"size": "15"
+		}
+	}
+  }
+  ```
+  and the from defined is `"from":["wardrobe", "shirt"]`
+  This will yield the the json
+
+  ```json
+  {
+    "color": "red",
+    "size": "40"
+  }
+  ```
+
+  So if the "from" of the turn is defined as `"from": ["color"]`
+  It will pick "red"
+  This is for granular filtering.
+
+  ##### Note
+  If multiple fields are specified in the from of "rule". Eg. `"from": "[["wardrobe", "shirt"], ["wardrobe", "pant"]]"`
+  Specifying a granular "from" in turn, will look for the field inside every field chosen in the by the rule.
+  That is, keeping the same eg. It will choose values "red" & "blue" respectively
 
 * to
  * Though the primarly responsibility of the turn is to produce a transformed object, the turn can also put the object in the prescribed destination. This is done via the "to" attribute that defines the destination
