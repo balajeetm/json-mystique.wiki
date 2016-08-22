@@ -49,7 +49,7 @@ More details of deps can be seen @ [GetFromDeps]("TODO")
 
 ## How does one read values from deps - @deps notation
 
-Let's say while execution of a tarot, one the source fields need to be picked from dependencies and not the input json (remember not all dependencies are created from input json, we can insert domain dependencies while invoking the transform method on Json Mystique), how does one do it?
+Let's say while execution of a tarot, one the source fields needs to be picked from dependencies and not the input json (remember not all dependencies are created from input json, we can insert domain dependencies while invoking the transform method on Json Mystique), how does one do it?
 
 In the above example, let say we want to read the first language. The from for the above should be defined as below :
 
