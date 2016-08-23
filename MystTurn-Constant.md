@@ -56,28 +56,6 @@ The below is the basic structure of the json
 
 ```json
 {
-	"from": [
-		["from1", "from2"],
-		["from3", "from4"]
-	],
-	"to": ["to1", "to2"],
-	"optional": null / true / false,
-	"turn": null / {
-		"type": null / "condition",
-		"default": null / {
-			"value": {
-				"field1": "field1"
-			},
-			"turn": {
-				"from": ["from5"]
-			},
-		},
-		"from": null / ["from6"],
-		"to": null / ["to3", "to4"],
-		"value": "expectedValue",
-		"true": null / {
-			"value": {
-{
 	"from": optional
 	"to": ["to1", "to2"],
 	"optional": null / true / false,
