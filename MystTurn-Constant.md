@@ -56,7 +56,7 @@ The below is the basic structure of the json
 
 ```json
 {
-	"from": notused
+	"from": notused,
 	"to": ["to1", "to2"],
 	"optional": null / true / false,
 	"turn": null / {
