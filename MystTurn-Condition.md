@@ -6,7 +6,7 @@ The features of the Condition MystTurn is as below:
 * The Condition MystTurn can operate on single field only
 * Condition MystTurn takes additional attributes such as "value", "true", "false"
 
-## Additional attributes for Concat MystTurn
+## Additional attributes for Condition MystTurn
 
 * value
  * This attribute defines the value that the input source field needs to be matched with
