@@ -27,7 +27,7 @@ The features of the GetFromDeps MystTurn is as below:
 ## Time for a road trip 
 Let's jump back to packing items for our road trip
 
-We plan to copy few movie dvds so that we can watch them in the tents at the trip. We have many movies of different genres. Their genres are identified by a genre rating on the DVD. We want to mark the DVC with the explicit genre when we put it in the backpack. The genre name and genre ratings are available in a catalog in the wardrobe. So the input json is as below
+We plan to copy few movie dvds so that we can watch them in the tents at the trip. We have many movies of different genres. Their genres are identified by a genre rating on the DVD. We want to mark the DVD with the explicit genre when we put it in the backpack. The genre name and genre ratings are available in a catalog in the wardrobe. So the input json is as below
 
 **inputJson
 ```json
