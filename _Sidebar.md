@@ -17,3 +17,4 @@
  * [StringUtils MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-StringUtils)
  * [Chain MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Chain)
  * [Toggle MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Toggle)
+ * [Custom MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Custom)
