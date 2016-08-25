@@ -18,7 +18,7 @@
  * [Chain MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Chain)
  * [Toggle MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Toggle)
  * [Custom MystTurn](https://github.com/balajeetm/json-mystique/wiki/MystTurn-Custom)
-* Utilities
+* [Utilities]((https://github.com/balajeetm/json-mystique/wiki/Utilities))
  * [JsonJacksonConvertor](https://github.com/balajeetm/json-mystique/wiki/JsonJacksonConvertor)
  * [JsonGsonConvertor](https://github.com/balajeetm/json-mystique/wiki/JsonGsonConvertor)
  * [JsonComparator](https://github.com/balajeetm/json-mystique/wiki/JsonComparator)
