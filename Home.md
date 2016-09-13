@@ -1,5 +1,34 @@
 Welcome to the json-mystique wiki!
 
+## Maven Download
+[Json Mystique]("") downloads at Maven Central
+
+There are two variants of JsonMystique
+* 0.x.x - Where all the processing of JsonMystique is sequential
+* 1.x.x - JsonMystique parallely processes various parts of the input Json
+
+### Maven Dependency Snippet
+The maven dependency snippet is as below
+
+```xml
+<dependency>
+  <groupId>com.github.balajeetm</groupId>
+  <artifactId>json-mystique</artifactId>
+  <version>0.0.1</version>
+</dependency>
+```
+
+```xml
+<dependency>
+  <groupId>com.github.balajeetm</groupId>
+  <artifactId>json-mystique</artifactId>
+  <version>1.0.0</version>
+</dependency>
+```
+
+> There is absolutely no change in the usage or the syntax and semantics of the two versions. Moving forward, the parallel processing logic would be mainstream
+
+
 ## Usage Guide
 
 ### Step 1
