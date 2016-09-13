@@ -22,4 +22,5 @@
  * [JsonConvertor](https://github.com/balajeetm/json-mystique/wiki/JsonConvertor)
     * [GsonConvertor](https://github.com/balajeetm/json-mystique/wiki/GsonConvertor)
     * [JacksonConvertor](https://github.com/balajeetm/json-mystique/wiki/JacksonConvertor)
+ * [MergeJsons](https://github.com/balajeetm/json-mystique/wiki/MergeJsons)
  * [JsonComparator](https://github.com/balajeetm/json-mystique/blob/master/src/main/java/com/futuresight/util/mystique/lever/JsonComparator.java)
