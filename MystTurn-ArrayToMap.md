@@ -95,7 +95,7 @@ So we can see the genre is picked appropriately
 
 > The same can be found as **arrayToMap11** in the JsonMystique [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonMystiqueBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
 
-## Structure of the Condition MystTurn
+## Structure of the ArrayToMap MystTurn
 
 The below is the basic structure of the json
 
