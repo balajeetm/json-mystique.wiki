@@ -20,7 +20,7 @@ The features of the ArrayToMap MystTurn is as below:
  * This attribute defines what attributes from array item needs to be copied to the destination
  * The value one of the below types
     * Array of Strings - In which case, the field denoted by this fully qualified path is retrieved from the array item
-    * Array of Array of Strings - In which case, every (array of strings) denotes a fully qualified path and json mystiques retrieves these fields and places them into a json object and returns the json object
+    * Array of Array of Strings - In which case, every (array of strings) denotes a fully qualified path and json mystique retrieves these fields and places them into a json object and returns the json object
     * Json object - In this case, it refers to a turn and transforms the array item as per the turn specification
  * If the value is null, Json Mystique returns the array item as is
 
@@ -29,7 +29,7 @@ Let's jump back to packing items for our road trip
 
 In the previous example we planned to copy few movie dvds so that we can watch them in the tents at the trip. We had many movies of different genres. Their genres were identified by a genre rating on the DVD. We wanted to mark the DVD with the explicit genre when we put it in the backpack. The genre name and genre ratings were however available in a catalog in the wardrobe. But the genre rating will not available as a json like before. It is now available as an array of genre items where each item defines a code and description as seen below. We would need to construct a jsonObject from this array. Let's use arrayToMap for this
 
-**inputJson
+**inputJson**
 ```json
 {
   "wardrobe": {
