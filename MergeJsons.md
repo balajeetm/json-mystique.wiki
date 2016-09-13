@@ -62,3 +62,5 @@ If you wish to just merge the two arrays and not the individual items in the arr
  
 `jsonLever.merge(object, other, Boolean.TRUE);`
 `=> { 'a': [1, 3], 'b': [2, 4] }`
+
+> The same can be found as **merge** and **mergeArray** in the JsonLever [BDD](https://github.com/balajeetm/json-mystique/blob/master/src/test/java/com/futuresight/util/mystique/JsonLeverBDDTest.java) (Behavior Driven Development) Unit test. Please checkout the codebase and run the BDD as a JUNIT test to see for yourself
