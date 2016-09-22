@@ -184,7 +184,73 @@ The ruleset for the above is
 
 ## Additional attributes for Copy MystTurn
 
-None
+* value
+ * This attribute defines what attributes from "source field" which needs to be copied to the destination
+ * The value one of the below types
+    * Array of Strings - In which case, the field denoted by this fully qualified path is retrieved from the "source field"
+    * Array of Array of Strings - In which case, every (array of strings) denotes a fully qualified path and json mystiques retrieves these fields and places them into a json object and returns the json object
+    * Json object - In this case, it refers to a turn and transforms the "identified field" as per the turn specification
+ * If the value is null, Json Mystique returns the "source field" as is
+
+### Getting a subset of a json
+
+The above value attribute can be used to pick a subset of a json.
+Provide an array of string arrays to denote the fields from the source json that need to be copied to destination
+
+Let's say we later decided to carry only the shirt and trouser and leave the handTowel at home, since the handTowel will be available at the trip site. This is how the mystique file would look
+
+**inputJson**
+```json
+{
+  "backpack": {
+    "shirt": {
+      "color": "red",
+      "size": "40"
+    },
+    "trouser": {
+      "color": "blue",
+      "length": "39"
+    },
+    "handtowel": [
+      null,
+      {
+        "color": "white"
+      }
+    ]
+  }
+}
+```
+
+
+**outputJson**
+```json
+{
+  "backpack": {
+    "shirt": {
+      "color": "red",
+      "size": "40"
+    },
+    "trouser": {
+      "color": "blue",
+      "length": "39"
+    }
+  }
+}
+```
+
+The ruleset for the above is
+```json
+[{
+	"from": [],
+	"to": [],
+	"turn": {
+		"value": [
+			["backpack", "shirt"],
+			["backpack", "trouser"]
+		]
+	}
+}]
+```
 
 ## Structure of the Copy MystTurn
 
@@ -192,7 +258,10 @@ The below is the basic structure of the json
 
 ```json
 {
-	"from": ["from1", "from2"] / [["from1", "from2"], ["from3", "from4"]],
+	"from": ["from1", "from2"] / [
+		["from1", "from2"],
+		["from3", "from4"]
+	],
 	"to": ["to1", "to2"],
 	"optional": null / true / false,
 	"turn": null / {
@@ -206,7 +275,11 @@ The below is the basic structure of the json
 			},
 		},
 		"from": null / ["from6"],
-		"to": null / ["to3", "to4"]
+		"to": null / ["to3", "to4"],
+		"value": null / ["array of strings"] / [["array"], ["of"], ["arrays"]] / 
+		{
+			"turnJson"
+		}
 	}
 }
 ```
