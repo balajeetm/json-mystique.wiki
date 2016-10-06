@@ -2,7 +2,7 @@ Welcome to the json-mystique wiki!
 
 ## Maven Download
 
-[Json Mystique](http://search.maven.org/#artifactdetails%7Ccom.github.balajeetm%7Cjson-mystique%7C1.0.0%7Cjar) downloads at Maven Central
+[Json Mystique](http://search.maven.org/#artifactdetails%7Ccom.github.balajeetm%7Cjson-mystique%7C1.0.4%7Cjar) downloads at Maven Central
 
 There are two variants of JsonMystique
 * 0.x.x - Where all the processing of JsonMystique is sequential
@@ -23,7 +23,7 @@ The maven dependency snippet is as below
 <dependency>
   <groupId>com.github.balajeetm</groupId>
   <artifactId>json-mystique</artifactId>
-  <version>1.0.2</version>
+  <version>1.0.4</version>
 </dependency>
 ```
 
