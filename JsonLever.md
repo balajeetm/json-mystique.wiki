@@ -1,5 +1,3 @@
-### JsonLever
-
 JsonLever is an utility packaged with JsonMystique to easily operate on jsons
 
 ## Usage Guide
