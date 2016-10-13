@@ -25,6 +25,17 @@ Or if your class had access to application context
 
 ## Utilities
 
+### New Json Array
+
+syntax : `public JsonArray newJsonArray(JsonElement... path)`
+
+Utility method to create a new json array with json elements.
+You can pass any number of JsonElements
+
+eg.
+
+`JsonArray array = jsonLever.newJsonArray(new JsonPrimitive("str1"), new JsonPrimitive("str2"))`
+
 ### Get Field within a JsonElement
 
 syntax : `public JsonElement getField(JsonElement source, JsonArray path)`
