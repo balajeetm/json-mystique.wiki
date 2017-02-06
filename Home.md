@@ -72,4 +72,6 @@ The json mystique jackson utility library provides a set of utility classes to o
 The utility classes are
 * [Jackson Convertor](https://github.com/balajeetm/json-mystique/blob/master/json-mystique-utils/jackson-utils/src/main/java/com/balajeetm/mystique/util/jackson/bean/convertor/JacksonConvertor.java) - Utility for POJO Object Model Mapping
 
+## Usage Guide
+
 For more information on usage, refer [Usage Guide](https://github.com/balajeetm/json-mystique/wiki/Usage-Guide)
