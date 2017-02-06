@@ -8,6 +8,7 @@ Welcome to the json-mystique wiki!
 The maven dependency snippet for various libs is as below
 
 #### Json Mystique - Native Library
+---
 
 There are three variants of JsonMystique
 * [0.x.x](http://search.maven.org/#artifactdetails%7Ccom.github.balajeetm%7Cjson-mystique%7C0.0.1%7Cjar) - All the processing of JsonMystique is sequential
@@ -25,6 +26,7 @@ There are three variants of JsonMystique
 > There is absolutely no change in the usage or the syntax and semantics of the two versions. Moving forward, the parallel processing logic would be mainstream
 
 #### Json Mystique - Spring Boot Starter
+---
 
 ```xml
 <dependency>
@@ -38,6 +40,7 @@ The json mystique spring boot starter autoconfigures the json mystique environme
 It also appropriately configures the [Jackson](https://github.com/FasterXML/jackson) Object Mapper to ensure it can serialise deserialise [Gson](https://github.com/google/gson) objects, iff jackson is in the classpath.
 
 #### Json Mystique - Gson Utilities
+---
 
 ```xml
 <dependency>
@@ -55,6 +58,7 @@ The utility classes are
 * [Json Comparator](https://github.com/balajeetm/json-mystique/blob/master/json-mystique-utils/gson-utils/src/main/java/com/balajeetm/mystique/util/gson/bean/lever/JsonComparator.java) - Utility to compare two jsons
 
 #### Json Mystique - Jackson Utilities
+---
 
 ```xml
 <dependency>
