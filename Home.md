@@ -42,7 +42,7 @@ It also appropriately configures the [Jackson](https://github.com/FasterXML/jack
 ```xml
 <dependency>
   <groupId>com.balajeetm.mystique</groupId>
-  <artifactId>gson-utilites</artifactId>
+  <artifactId>gson-utils</artifactId>
   <version>2.0.2</version>
 </dependency>
 ```
@@ -53,5 +53,19 @@ The utility classes are
 * [Json Lever](https://github.com/balajeetm/json-mystique/blob/master/json-mystique-utils/gson-utils/src/main/java/com/balajeetm/mystique/util/gson/bean/lever/JsonLever.java) - Utility to operate on raw json objects. Simplified and type safe use of the Gson library. Allows deep and shallow merge of jsons
 * [Json Query](https://github.com/balajeetm/json-mystique/blob/master/json-mystique-utils/gson-utils/src/main/java/com/balajeetm/mystique/util/gson/bean/lever/JsonQuery.java) - Utility to perform queries on a json element (can be an object or an array)
 * [Json Comparator](https://github.com/balajeetm/json-mystique/blob/master/json-mystique-utils/gson-utils/src/main/java/com/balajeetm/mystique/util/gson/bean/lever/JsonComparator.java) - Utility to compare two jsons
+
+#### Json Mystique - Gson Utilities
+
+```xml
+<dependency>
+  <groupId>com.balajeetm.mystique</groupId>
+  <artifactId>jackson-utils</artifactId>
+  <version>2.0.2</version>
+</dependency>
+```
+
+The json mystique jackson utility library provides a set of utility classes to operate on raw json objects and serialise deserialise POJOs.
+The utility classes are
+* [Jackson Convertor](https://github.com/balajeetm/json-mystique/blob/master/json-mystique-utils/jackson-utils/src/main/java/com/balajeetm/mystique/util/jackson/bean/convertor/JacksonConvertor.java) - Utility for POJO Object Model Mapping
 
 For more information on usage, refer [Usage Guide](https://github.com/balajeetm/json-mystique/wiki/Usage-Guide)
