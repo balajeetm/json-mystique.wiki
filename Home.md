@@ -49,10 +49,10 @@ It also appropriately configures the [Jackson](https://github.com/FasterXML/jack
 
 The json mystique gson utility library provides a set of utility classes to operate on raw json objects and serialise deserialise POJOs.
 The utility classes are
-* [Gson Convertor]() - Utility for POJO Object Model Mapping
-* [Json Lever]() - Utility to operate on raw json objects. Simplified and type safe use of the Gson library. Allows deep and shallow merge of jsons
-* [Json Query]() - Utility to perform queries on a json element (can be an object or an array)
-* [Json Comparator]() - Utility to compare two jsons
+* [Gson Convertor](https://github.com/balajeetm/json-mystique/blob/master/json-mystique-utils/gson-utils/src/main/java/com/balajeetm/mystique/util/gson/bean/convertor/GsonConvertor.java) - Utility for POJO Object Model Mapping
+* [Json Lever](https://github.com/balajeetm/json-mystique/blob/master/json-mystique-utils/gson-utils/src/main/java/com/balajeetm/mystique/util/gson/bean/lever/JsonLever.java) - Utility to operate on raw json objects. Simplified and type safe use of the Gson library. Allows deep and shallow merge of jsons
+* [Json Query](https://github.com/balajeetm/json-mystique/blob/master/json-mystique-utils/gson-utils/src/main/java/com/balajeetm/mystique/util/gson/bean/lever/JsonQuery.java) - Utility to perform queries on a json element (can be an object or an array)
+* [Json Comparator](https://github.com/balajeetm/json-mystique/blob/master/json-mystique-utils/gson-utils/src/main/java/com/balajeetm/mystique/util/gson/bean/lever/JsonComparator.java) - Utility to compare two jsons
 
 ## Usage Guide
 
