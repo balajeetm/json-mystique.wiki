@@ -1,8 +1,11 @@
 ## Usage Guide
 
-### Step 1
+### Json Mystique - Native Library
+---
+
+#### Step 1
 As previously stated, Json Mystique uses spring for dependency injection and wiring.
-Json Mystique objects thus should be added to the component scan path so that they can be boot loaded
+If you are using the native library, Json Mystique beans should be manually added to the component scan path so that they can be boot loaded
 So if you are using Spring already, add the below Json Mystique config to the class path as below
 
 `@Import(value={JsonMystiqueConfig.class})`
@@ -11,7 +14,7 @@ If you are using xml as a spring configuration file, add the below
 
 `<context:component-scan base-package="com.futuresight.util.mystique" />`
 
-### Step 2
+#### Step 2
 Autowire the JsonMystique class into the class where you wish to perform the json transform. This can be done as below
 
 `@Autowired`
@@ -21,7 +24,7 @@ Or if your class had access to application context
 
 `JsonMystique jsonMystique = context.getBean(JsonMystique.class);`
 
-### Step 3
+#### Step 3
 Next, the rule set files for Json Transformation have to be added to the classpath.
 JsonMystique looks for the ruleset files with the extension **".mys"** in the classpath under a folder called **"jsonmystique"**. These files can also be found in sub-folders under "jsonmystique" folder. So if you want to group your mystique tarot files based on your domain, feel free to do so
 
@@ -29,7 +32,7 @@ If you are using maven for build management, add a folder called **"jsonmystique
 
 > Remember, the extension of these files has to be **".mys"**
 
-### Step 4
+#### Step 4
 Now you are all set to use JsonMystique.
 
 There are 8 methods on JsonMystique that can be used for Json transformation
@@ -71,6 +74,9 @@ The overloaded methods from getting a string json are as below :
 * `String transformToString(JsonElement source, String specName)`
 * `String transformToString(String inputJson, String specName, JsonObject deps)`
 * `String transformToString(JsonElement source, String specName, JsonObject deps)`
+
+### Json Mystique - Spring Boot Starter
+---
 
 ## The Rule Set File
 The rule set file is a json that specifies a list of transformations for the various fields of the input json.
