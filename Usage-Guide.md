@@ -1,7 +1,9 @@
 # Usage Guide
 
 ## Configuring Json Mystique
-Below are the steps to configure json mystique to get it booted up using native library or the starter
+Below are the steps to configure json mystique to get it booted up using native library or the starter.
+
+Although you could just copy Json Mystique jars, we generally recommend that you use a build tool that supports dependency management (such as Maven or Gradle).
 
 ### Json Mystique - Native Library
 ---
@@ -52,6 +54,8 @@ Json-Mystique provides a solution out of the box for such issues. It can automat
 
 ### Json Mystique - Spring Boot Starter
 ---
+
+Starters are a set of convenient dependency descriptors that you can include in your application. You get a one-stop-shop for all the Json Mystique configurations via the json mystique starter
 
 #### Step 1
 If you are using maven for dependency management, add the below json-mystique-starter dependency to your pom file
