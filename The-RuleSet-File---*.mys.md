@@ -1,4 +1,3 @@
-## The Rule Set File
 The rule set file is a json that specifies a list of transformations for the various fields of the input json.
 These transformations are called rules/tarots.
 Let's take up an example and build the rule set file incrementally.
