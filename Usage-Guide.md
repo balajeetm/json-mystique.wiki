@@ -48,7 +48,11 @@ This is because actuator heavily depends on Jackson for serialisation/deserialis
 This is a sticky problem.
 Json-Mystique provides a solution out of the box for such issues. It can automatically configure the [Jackson](https://github.com/FasterXML/jackson), to serialise/deserialise Gson Json Objects. To do so, add the below Json Mystique config to the Spring Configuration as below
 
-`@Import(value={MystiqueMvcConfig.class})`
+`@Import(value={MystiqueModuleConfig.class})`
+
+In other client web environments, there might be a need to interact with WebServers via Rest APIs. Spring Web provides a powerful client library to make rest calls via RestTemplate. However, RestTemplate by default uses a JacksonHttpMessageConvertor which internally uses the [Jackson](https://github.com/FasterXML/jackson) ObjectMapper. Even in this case, RestTemplate by default cannot serialise deserialise [Gson](https://github.com/google/gson) Json Objects. Json-Mystique provides a solution out of the box for such issues as well. It can automatically configure RestTemplate bean's (remember RestTemplate must be a spring managed bean) ObjectMapper, to serialise/deserialise [Gson](https://github.com/google/gson) Json Objects. To do so, add the below Json Mystique config to the Spring Configuration as below
+
+`@Import(value={MystiqueRestTemplateConfig.class})`
 
 ===
 
@@ -70,7 +74,11 @@ If you are using maven for dependency management, add the below json-mystique-st
 
 That's it, you are good to go!
 All beans are autoconfigured.
-Even Jackson is autoconfigured to serialise/deserialise Gson Json Objects automatically, iff, Jackson is found to be available in the classpath 
+Even Jackson is autoconfigured to serialise/deserialise Gson Json Objects automatically, iff, Jackson is found to be available in the classpath
+
+Not just that, in a web environment, the Spring's Jackson Http Message Convertors are auto configured to serialise/deserialise [Gson](https://github.com/google/gson) Json Elements. Any RestTemplate Beans in the classpath are also by default autoconfigured to serialise/deserialise [Gson](https://github.com/google/gson) json elements. All in a snap!
+
+Cool huh? Great. We are good to get rolling
 
 ## Using Json Mystique
 Once json mystique is appropriately configured and all beans are available, json mystique can be used as below for Json transformation
