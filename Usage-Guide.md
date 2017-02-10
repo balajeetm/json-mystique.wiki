@@ -80,6 +80,8 @@ Not just that, in a web environment, the Spring's Jackson Http Message Convertor
 
 Cool huh? Great. We are good to get rolling
 
+For more details refer the [sample projects](https://github.com/balajeetm/json-mystique/tree/master/json-mystique-samples/mystique-web-sample) for usage
+
 ## Using Json Mystique
 Once json mystique is appropriately configured and all beans are available, json mystique can be used as below for Json transformation
 
