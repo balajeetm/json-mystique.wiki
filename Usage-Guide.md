@@ -82,6 +82,10 @@ Cool huh? Great. We are good to get rolling
 
 For more details refer the [sample projects](https://github.com/balajeetm/json-mystique/tree/master/json-mystique-samples/mystique-web-sample) for usage
 
+#### NOTE
+
+Json Mystique's auto-configuration is noninvasive. For example, if you add your own ObjectMapper or RestTemplate bean, the default ObjectMapper and RestTemplate will back away. However, it will ensure it will autoconfigure these custom beans appropriately for json serialisation
+
 ## Using Json Mystique
 Once json mystique is appropriately configured and all beans are available, json mystique can be used as below for Json transformation
 
