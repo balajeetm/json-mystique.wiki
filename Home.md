@@ -74,4 +74,4 @@ The utility classes are
 
 ## Usage Guide
 
-For more information on usage, refer [Usage Guide](https://github.com/balajeetm/json-mystique/wiki/Usage-Guide)
+For more information on usage, refer [Usage Guide](/wiki/Usage-Guide)
